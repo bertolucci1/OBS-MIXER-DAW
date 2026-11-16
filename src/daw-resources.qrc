@@ -1,0 +1,7 @@
+<!DOCTYPE RCC><RCC version="1.0">
+<qresource>
+    <file alias="daw-theme.qss">daw-theme.qss</file>
+    <file alias="theme/daw-theme.qss">daw-theme.qss</file>
+    <file alias="marshall-code-patches.json">marshall-code-patches.json</file>
+</qresource>
+</RCC>

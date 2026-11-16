@@ -1,0 +1,31 @@
+# Build directories
+build/
+bin/
+out/
+.vs/
+*.user
+
+# Local heavy toolchains & Qt SDK (1GB+; install via standard CMake/vcpkg/Qt Online Installer)
+qt6/
+tools/
+
+# Intermediate build objects
+*.obj
+*.exp
+*.lib
+*.pdb
+*.ilk
+*.idb
+
+# CMake generated files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+*.vcxproj
+*.vcxproj.filters
+*.sln
+
+# OBS transient / crash files
+*.log
+*.sentinel
+crashes/

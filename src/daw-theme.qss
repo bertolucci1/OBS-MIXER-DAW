@@ -1,0 +1,689 @@
+/* ==========================================================================
+   OBS LIVE DAW UI OVERHAUL — MIDAS MR18 EDITION
+   Dark Studio High-Contrast Professional Styling (QSS)
+   ========================================================================== */
+
+/* Root & Workspace Containers */
+QWidget#DAWMainWorkspace,
+QFrame#DAWMainWorkspaceFrame {
+    background-color: #121417;
+    color: #E2E8F0;
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    font-size: 11px;
+}
+
+QScrollArea#DAWScrollArea {
+    background-color: #121417;
+    border: none;
+}
+
+QWidget#DAWChannelStripContainer {
+    background-color: #121417;
+}
+
+/* ==========================================================================
+   Top Transport & Broadcast Bar
+   ========================================================================== */
+QFrame#DAWTransportBar {
+    background-color: #16191E;
+    border-bottom: 2px solid #252A32;
+    padding: 4px 10px;
+}
+
+QLabel#DAWBrandLabel {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: #00D4FF;
+}
+
+QLabel#DAWSubtitleLabel {
+    font-size: 9px;
+    font-weight: 600;
+    color: #718096;
+    letter-spacing: 0.8px;
+}
+
+/* Giant Studio Timecode Display */
+QLabel#DAWTimecodeDisplay {
+    background-color: #0B0D0F;
+    color: #00E676;
+    border: 1px solid #1E232B;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', 'Consolas', 'Courier New', monospace;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 2px 12px;
+    letter-spacing: 2px;
+}
+
+/* Record Button */
+QPushButton#DAWBtnRecord {
+    background-color: #2D1418;
+    color: #FFA2B0;
+    border: 1px solid #5C1D24;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 11px;
+    padding: 6px 14px;
+    text-align: center;
+}
+
+QPushButton#DAWBtnRecord:hover {
+    background-color: #3D1A20;
+    border: 1px solid #78252F;
+}
+
+QPushButton#DAWBtnRecord[active="true"] {
+    background-color: #E50914;
+    color: #FFFFFF;
+    border: 1px solid #FF4D4D;
+}
+
+/* Stream / Go Live Button */
+QPushButton#DAWBtnStream {
+    background-color: #1A1F30;
+    color: #90B4FE;
+    border: 1px solid #2B3A60;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 11px;
+    padding: 6px 14px;
+}
+
+QPushButton#DAWBtnStream:hover {
+    background-color: #232B42;
+    border: 1px solid #3C5287;
+}
+
+QPushButton#DAWBtnStream[active="true"] {
+    background-color: #2563EB;
+    color: #FFFFFF;
+    border: 1px solid #60A5FA;
+}
+
+/* Virtual Cam & Replay Buffer Buttons */
+QPushButton#DAWBtnTool {
+    background-color: #1E232B;
+    color: #A0AEC0;
+    border: 1px solid #2D333E;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 10px;
+    padding: 5px 10px;
+}
+
+QPushButton#DAWBtnTool:hover {
+    background-color: #252B36;
+    color: #FFFFFF;
+    border: 1px solid #3E4654;
+}
+
+QPushButton#DAWBtnTool[active="true"] {
+    background-color: #0E7490;
+    color: #FFFFFF;
+    border: 1px solid #22D3EE;
+}
+
+/* Monitoring Device Switcher Dropdown */
+QComboBox#DAWDeviceSelector {
+    background-color: #161A22;
+    color: #E2E8F0;
+    border: 1px solid #2E3846;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 10px;
+    min-width: 170px;
+}
+
+QComboBox#DAWDeviceSelector:hover {
+    border: 1px solid #00D4FF;
+}
+
+QComboBox#DAWDeviceSelector::drop-down {
+    border: none;
+    width: 20px;
+}
+
+QComboBox#DAWDeviceSelector QAbstractItemView {
+    background-color: #161A22;
+    color: #E2E8F0;
+    border: 1px solid #2E3846;
+    selection-background-color: #00D4FF;
+    selection-color: #000000;
+}
+
+/* View Mode Buttons (Hybrid / Full DAW / Classic) */
+QToolButton#DAWViewModeBtn {
+    background-color: #1A1E24;
+    color: #718096;
+    border: 1px solid #282E37;
+    border-radius: 3px;
+    padding: 4px 8px;
+    font-weight: bold;
+    font-size: 10px;
+}
+
+QToolButton#DAWViewModeBtn:hover {
+    color: #E2E8F0;
+    background-color: #232932;
+}
+
+QToolButton#DAWViewModeBtn[checked="true"],
+QToolButton#DAWViewModeBtn:checked {
+    background-color: #00D4FF;
+    color: #0B0D0F;
+    border: 1px solid #38BDF8;
+}
+
+/* ==========================================================================
+   Channel Strip Container & Layout
+   ========================================================================== */
+QFrame#DAWChannelStrip {
+    background-color: #181B20;
+    border-left: 1px solid #21252C;
+    border-right: 1px solid #101215;
+    border-top: 1px solid #252A33;
+    border-bottom: 2px solid #0E1013;
+    margin: 0px 1px;
+}
+
+QFrame#DAWChannelStrip[selected="true"] {
+    background-color: #172433;
+    border: 2px solid #00D4FF;
+    margin: 0px 1px;
+}
+
+QFrame#DAWCompactStrip {
+    background-color: #121417;
+    border-bottom: 1px solid #1E222A;
+}
+
+QFrame#DAWCompactStrip[selected="true"] {
+    background-color: #172433;
+    border: 1px solid #00D4FF;
+    border-left: 4px solid #00D4FF;
+}
+
+/* Master Strip Differentiation */
+QFrame#DAWMasterStrip {
+    background-color: #14171C;
+    border-left: 2px solid #00D4FF;
+    border-right: 2px solid #252A32;
+}
+
+/* Track Header */
+QFrame#DAWTrackHeader {
+    background-color: #1F232A;
+    border-bottom: 1px solid #2A303A;
+    padding: 3px;
+}
+
+QPushButton#DAWColorTag,
+QFrame#DAWColorTag {
+    border-radius: 2px;
+}
+
+QLabel#DAWTrackIndex {
+    color: #94A3B8;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+QLineEdit#DAWTrackNameEdit {
+    background-color: transparent;
+    color: #FFFFFF;
+    font-weight: bold;
+    font-size: 11px;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    padding: 1px 2px;
+}
+
+QLineEdit#DAWTrackNameEdit:hover {
+    background-color: #262C36;
+    border: 1px solid #3A4250;
+}
+
+QLineEdit#DAWTrackNameEdit:focus {
+    background-color: #0F1216;
+    border: 1px solid #00D4FF;
+}
+
+QLabel#DAWSourceTypeBadge {
+    color: #64748B;
+    font-size: 8px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* ==========================================================================
+   Rack Visual de Inserciones Directas (Inline FX / VST Slots)
+   ========================================================================== */
+QFrame#DAWInsertRack {
+    background-color: #131518;
+    border: 1px solid #22262E;
+    border-radius: 3px;
+    padding: 2px;
+}
+
+QFrame#DAWInsertSlot {
+    background-color: #1E232B;
+    border: 1px solid #2A303B;
+    border-radius: 3px;
+    min-height: 20px;
+    max-height: 20px;
+    margin-bottom: 2px;
+}
+
+QFrame#DAWInsertSlot:hover {
+    border: 1px solid #3E4756;
+    background-color: #242A34;
+}
+
+QFrame#DAWInsertSlot[empty="true"] {
+    background-color: #171A1F;
+    border: 1px dashed #2B313B;
+}
+
+QFrame#DAWInsertSlot[empty="true"]:hover {
+    background-color: #1D2128;
+    border: 1px dashed #00D4FF;
+}
+
+/* Power / Bypass LED Button */
+QPushButton#DAWBtnSlotBypass {
+    background-color: #2B313C;
+    border: none;
+    border-radius: 4px;
+    width: 9px;
+    height: 9px;
+    max-width: 9px;
+    max-height: 9px;
+    margin-left: 3px;
+}
+
+QPushButton#DAWBtnSlotBypass[enabledFilter="true"] {
+    background-color: #00E676;
+    border: 1px solid #00FF85;
+}
+
+QPushButton#DAWBtnSlotBypass[enabledFilter="false"] {
+    background-color: #4A5568;
+    border: 1px solid #2D3748;
+}
+
+/* Slot Name Button (1-Click Open Interface) */
+QPushButton#DAWBtnSlotName {
+    background: transparent;
+    color: #CBD5E1;
+    font-size: 9px;
+    font-weight: 600;
+    text-align: left;
+    border: none;
+    padding: 0px 4px;
+}
+
+QPushButton#DAWBtnSlotName:hover {
+    color: #FFFFFF;
+}
+
+QPushButton#DAWBtnSlotName[bypassed="true"] {
+    color: #64748B;
+    text-decoration: line-through;
+}
+
+/* Slot Delete Button */
+QPushButton#DAWBtnSlotRemove {
+    background: transparent;
+    color: #64748B;
+    font-size: 10px;
+    font-weight: bold;
+    border: none;
+    max-width: 14px;
+    max-height: 14px;
+    margin-right: 2px;
+}
+
+QPushButton#DAWBtnSlotRemove:hover {
+    color: #FF4D4D;
+    background-color: #331518;
+    border-radius: 2px;
+}
+
+/* Empty Slot Add Button */
+QPushButton#DAWBtnSlotAdd {
+    background: transparent;
+    color: #556170;
+    font-size: 9px;
+    font-weight: bold;
+    border: none;
+    text-align: center;
+}
+
+QPushButton#DAWBtnSlotAdd:hover {
+    color: #00D4FF;
+}
+
+/* ==========================================================================
+   Channel Strip Controls (Trim, Polarity, Pan, Sync Offset)
+   ========================================================================== */
+QFrame#DAWControlsSection {
+    background-color: #171A1F;
+    border-bottom: 1px solid #22262E;
+    padding: 4px 2px;
+}
+
+/* Invert Polarity Toggle Button (Ø) */
+QPushButton#DAWBtnPolarity {
+    background-color: #20242B;
+    color: #718096;
+    border: 1px solid #2D343F;
+    border-radius: 2px;
+    font-weight: bold;
+    font-size: 10px;
+    min-width: 18px;
+    max-width: 18px;
+    min-height: 18px;
+    max-height: 18px;
+}
+
+QPushButton#DAWBtnPolarity:hover {
+    color: #CBD5E1;
+    border-color: #4A5568;
+}
+
+QPushButton#DAWBtnPolarity[active="true"] {
+    background-color: #9333EA;
+    color: #FFFFFF;
+    border: 1px solid #C084FC;
+}
+
+/* Rotary Pan Knob or Horizontal Pan Slider */
+QSlider#DAWPanSlider::groove:horizontal {
+    height: 4px;
+    background: #252A33;
+    border-radius: 2px;
+}
+
+QSlider#DAWPanSlider::sub-page:horizontal {
+    background: #00D4FF;
+    border-radius: 2px;
+}
+
+QSlider#DAWPanSlider::handle:horizontal {
+    background: #E2E8F0;
+    border: 1px solid #1E232B;
+    width: 10px;
+    margin: -4px 0;
+    border-radius: 5px;
+}
+
+QLabel#DAWPanLabel {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    color: #94A3B8;
+}
+
+/* Sync Delay Input Field */
+QSpinBox#DAWSyncOffsetBox {
+    background-color: #111317;
+    color: #38BDF8;
+    border: 1px solid #252A33;
+    border-radius: 2px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    padding: 1px;
+}
+
+QSpinBox#DAWSyncOffsetBox:focus {
+    border: 1px solid #00D4FF;
+}
+
+/* ==========================================================================
+   Direct Monitoring Button (🎧 MON: OFF / MON ONLY / MON + OUT)
+   ========================================================================== */
+QPushButton#DAWBtnMonitoring {
+    border-radius: 3px;
+    font-weight: 700;
+    font-size: 9px;
+    padding: 3px 6px;
+    border: 1px solid transparent;
+}
+
+QPushButton#DAWBtnMonitoring[monType="none"] {
+    background-color: #20242B;
+    color: #64748B;
+    border: 1px solid #2B313B;
+}
+
+QPushButton#DAWBtnMonitoring[monType="mon_only"] {
+    background-color: #854D0E;
+    color: #FEF08A;
+    border: 1px solid #CA8A04;
+}
+
+QPushButton#DAWBtnMonitoring[monType="mon_and_out"] {
+    background-color: #065F46;
+    color: #A7F3D0;
+    border: 1px solid #10B981;
+}
+
+/* ==========================================================================
+   Compact Recording Track Matrix (Tracks 1-6)
+   ========================================================================== */
+QFrame#DAWTrackMatrixFrame {
+    background-color: #14171B;
+    border: 1px solid #22262E;
+    border-radius: 2px;
+    padding: 1px;
+}
+
+QPushButton#DAWTrackBitBtn {
+    background-color: #1C2026;
+    color: #64748B;
+    border: 1px solid #272C35;
+    border-radius: 2px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    font-weight: bold;
+    min-width: 14px;
+    max-width: 14px;
+    min-height: 14px;
+    max-height: 14px;
+}
+
+QPushButton#DAWTrackBitBtn:hover {
+    color: #E2E8F0;
+    border-color: #3E4756;
+}
+
+QPushButton#DAWTrackBitBtn[active="true"] {
+    background-color: #E11D48;
+    color: #FFFFFF;
+    border: 1px solid #FB7185;
+}
+
+/* ==========================================================================
+   Quick State Buttons: MUTE / SOLO
+   ========================================================================== */
+QPushButton#DAWBtnMute {
+    background-color: #242932;
+    color: #94A3B8;
+    border: 1px solid #333A46;
+    border-radius: 3px;
+    font-weight: 800;
+    font-size: 10px;
+    min-height: 22px;
+    max-height: 22px;
+}
+
+QPushButton#DAWBtnMute:hover {
+    background-color: #2D333F;
+    color: #FFFFFF;
+}
+
+QPushButton#DAWBtnMute[active="true"] {
+    background-color: #DC2626;
+    color: #FFFFFF;
+    border: 1px solid #EF4444;
+}
+
+QPushButton#DAWBtnSolo {
+    background-color: #242932;
+    color: #94A3B8;
+    border: 1px solid #333A46;
+    border-radius: 3px;
+    font-weight: 800;
+    font-size: 10px;
+    min-height: 22px;
+    max-height: 22px;
+}
+
+QPushButton#DAWBtnSolo:hover {
+    background-color: #2D333F;
+    color: #FFFFFF;
+}
+
+QPushButton#DAWBtnSolo[active="true"] {
+    background-color: #D97706;
+    color: #FFFFFF;
+    border: 1px solid #F59E0B;
+}
+
+/* ==========================================================================
+   Precision Logarithmic Fader
+   ========================================================================== */
+QSlider#DAWFaderSlider::groove:vertical {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 #0B0D0F, stop:0.4 #171A1F, stop:0.6 #171A1F, stop:1 #0B0D0F);
+    width: 6px;
+    border: 1px solid #252A33;
+    border-radius: 3px;
+}
+
+QSlider#DAWFaderSlider::sub-page:vertical {
+    background: transparent;
+}
+
+QSlider#DAWFaderSlider::add-page:vertical {
+    background: transparent;
+}
+
+QSlider#DAWFaderSlider::handle:vertical {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #5A6270, stop:0.4 #3C424C, stop:0.5 #1E2228, stop:0.6 #3C424C, stop:1 #2D323A);
+    border: 1px solid #111418;
+    border-radius: 2px;
+    height: 36px;
+    width: 22px;
+    margin: 0 -8px;
+}
+
+QSlider#DAWFaderSlider::handle:vertical:hover {
+    border: 1px solid #00D4FF;
+}
+
+QLabel#DAWFaderDbReadout {
+    background-color: #0E1013;
+    color: #38BDF8;
+    font-family: 'JetBrains Mono', 'Consolas', monospace;
+    font-size: 9px;
+    font-weight: bold;
+    border: 1px solid #1E232B;
+    border-radius: 2px;
+    padding: 2px 4px;
+    text-align: center;
+}
+
+/* ==========================================================================
+   DAW Plugin Picker Popup & Floating Popover Windows
+   ========================================================================== */
+QDialog#DAWPluginPickerPopup,
+QDialog#DAWFloatingFXWindow {
+    background-color: #16191E;
+    border: 1px solid #2D343F;
+    border-radius: 6px;
+}
+
+QLineEdit#DAWSearchBox {
+    background-color: #0E1013;
+    color: #FFFFFF;
+    border: 1px solid #2D343F;
+    border-radius: 4px;
+    padding: 6px 10px;
+    font-size: 11px;
+}
+
+QLineEdit#DAWSearchBox:focus {
+    border: 1px solid #00D4FF;
+}
+
+QTreeWidget#DAWPluginTree,
+QListWidget#DAWPluginList {
+    background-color: #121417;
+    color: #E2E8F0;
+    border: 1px solid #21252C;
+    border-radius: 4px;
+    padding: 4px;
+}
+
+QTreeWidget#DAWPluginTree::item,
+QListWidget#DAWPluginList::item {
+    padding: 4px 6px;
+    border-radius: 3px;
+}
+
+QTreeWidget#DAWPluginTree::item:hover,
+QListWidget#DAWPluginList::item:hover {
+    background-color: #1E242C;
+    color: #00D4FF;
+}
+
+QTreeWidget#DAWPluginTree::item:selected,
+QListWidget#DAWPluginList::item:selected {
+    background-color: #0284C7;
+    color: #FFFFFF;
+}
+
+/* Scrollbars */
+QScrollBar:horizontal {
+    background: #0E1013;
+    height: 8px;
+    margin: 0px;
+}
+
+QScrollBar::handle:horizontal {
+    background: #2D333E;
+    border-radius: 4px;
+    min-width: 20px;
+}
+
+QScrollBar::handle:horizontal:hover {
+    background: #00D4FF;
+}
+
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
+    width: 0px;
+}
+
+QScrollBar:vertical {
+    background: #0E1013;
+    width: 8px;
+    margin: 0px;
+}
+
+QScrollBar::handle:vertical {
+    background: #2D333E;
+    border-radius: 4px;
+    min-height: 20px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: #00D4FF;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0px;
+}
