@@ -97,15 +97,25 @@ Built for live performers, streamers, musicians, and broadcast engineers using m
 
 #### Build Steps
 ```powershell
-# Clone the repository
-git clone https://github.com/your-username/obs-daw-workspace.git
-cd obs-daw-workspace
+### Compilación y Despliegue
 
-# Configure with CMake
+```powershell
+# 1. Clonar el repositorio
+git clone https://github.com/bertolucci1/OBS-MIXER-DAW.git
+cd OBS-MIXER-DAW
+
+# 2. Configurar con CMake
 cmake -B build -S . -G "Visual Studio 17 2022" -A x64
 
-# Build Release binary
+# 3. Compilar en Release
 cmake --build build --config Release
+
+# 4. Desplegar a la carpeta de plugins de OBS
+$dll = "build/Release/OBS-MIXER-DAW.dll"
+$dest = "$env:APPDATA/obs-studio/plugins/obs-daw-workspace/bin/64bit"
+New-Item -ItemType Directory -Path $dest -Force
+Copy-Item $dll -Destination "$dest/OBS-MIXER-DAW.dll" -Force
+
 ```
 
 #### Deployment
@@ -197,8 +207,8 @@ Diseñado bajo la filosofía de **mínimos clics (1-Click Workflow)** para resol
 
 ```powershell
 # 1. Clonar el repositorio
-git clone https://github.com/tu-usuario/obs-daw-workspace.git
-cd obs-daw-workspace
+git clone https://github.com/bertolucci1/OBS-MIXER-DAW.git
+cd OBS-MIXER-DAW
 
 # 2. Configurar con CMake
 cmake -B build -S . -G "Visual Studio 17 2022" -A x64
@@ -207,10 +217,10 @@ cmake -B build -S . -G "Visual Studio 17 2022" -A x64
 cmake --build build --config Release
 
 # 4. Desplegar a la carpeta de plugins de OBS
-$dll = "build/Release/obs-daw-workspace.dll"
+$dll = "build/Release/OBS-MIXER-DAW.dll"
 $dest = "$env:APPDATA/obs-studio/plugins/obs-daw-workspace/bin/64bit"
 New-Item -ItemType Directory -Path $dest -Force
-Copy-Item $dll -Destination "$dest/obs-daw-workspace.dll" -Force
+Copy-Item $dll -Destination "$dest/OBS-MIXER-DAW.dll" -Force
 ```
 
 ---
